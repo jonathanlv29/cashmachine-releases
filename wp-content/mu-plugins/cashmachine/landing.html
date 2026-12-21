@@ -189,12 +189,86 @@ section{padding:130px 0 0}
 .final::before{content:"";position:absolute;left:50%;bottom:-420px;width:1400px;height:800px;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,rgb(10 80 255/.4),transparent 70%);pointer-events:none}
 .final h2{margin:0 auto;max-width:15ch;font-size:clamp(40px,6vw,78px)}
 .final .cta-row{margin-top:40px}
-footer{border-top:1px solid var(--filet);padding:34px 0 40px;font-size:12.5px;color:var(--discret)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center}
-footer nav{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
-footer a{text-decoration:none}
-footer a:hover{color:var(--glace)}
-footer .legal{flex-basis:100%;font-size:11.5px;opacity:.8}
+
+
+/* relief : 3D du défilé */
+.belt{perspective:1600px}
+.tilt{transform:rotateX(calc(9deg + var(--rx,0deg))) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(.35em) rotate(2deg);filter:blur(8px);animation:word .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.1s + var(--i) * .07s)}
+@keyframes word{to{opacity:1;transform:none;filter:none}}
+
+/* lumière qui suit la souris sur les cartes */
+.spot{position:relative;isolation:isolate}
+.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .35s ease;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgb(10 80 255/.16),transparent 60%)}
+.spot::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1px;opacity:0;transition:opacity .35s ease;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgb(127 174 255/.7),transparent 65%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.spot:hover::after,.spot:hover::before{opacity:1}
+
+/* récit en défilement : la fenêtre de l'app reste à l'écran */
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:64px;margin-top:40px}
+.sstep{min-height:72vh;display:flex;flex-direction:column;justify-content:center;gap:16px;opacity:.28;transition:opacity .5s ease}
+.sstep.on{opacity:1}
+.sstep .n{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgb(10 80 255/.15);box-shadow:inset 0 0 0 1px rgb(71 136 255/.4);color:var(--b300);font-size:14px}
+.sstep h3{font-size:clamp(26px,2.6vw,36px);letter-spacing:-.04em;font-weight:800}
+.sstep p{color:var(--discret);max-width:420px;font-size:14.5px}
+.sstep .ui{display:none}
+.stage{position:sticky;top:130px;height:min(540px,calc(100vh - 170px));align-self:start}
+.win{position:relative;height:100%;border-radius:24px;background:linear-gradient(180deg,#0b0f1a,#080b14);box-shadow:inset 0 0 0 1px var(--filet2),0 60px 120px -50px rgb(10 80 255/.55);overflow:hidden;display:grid;grid-template-columns:150px 1fr}
+.win aside{border-right:1px solid var(--filet);padding:20px 14px;display:flex;flex-direction:column;gap:6px;font-size:11.5px;color:var(--discret)}
+.win aside img{width:92px;margin-bottom:16px}
+.win aside span{padding:7px 9px;border-radius:8px}
+.win aside span.cur{background:#121a2e;color:var(--glace)}
+.win .bar2{position:absolute;bottom:16px;left:14px;width:122px;padding:9px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--filet);display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:var(--glace)}
+.pane{position:absolute;inset:0 0 0 150px;padding:26px;opacity:0;transform:translateY(14px) scale(.985);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.win[data-s="1"] .p1,.win[data-s="2"] .p2,.win[data-s="3"] .p3{opacity:1;transform:none}
+.pane h4{margin:0 0 18px;font:800 22px Mont,sans-serif;color:var(--glace);letter-spacing:-.03em}
+.acc{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:14px;background:var(--carte2);box-shadow:inset 0 0 0 1px var(--filet);font-size:12.5px;color:var(--glace);margin-bottom:10px;opacity:0;transform:translateX(16px)}
+.win[data-s="1"] .acc{animation:slidein .5s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.15s + var(--i) * .12s)}
+@keyframes slidein{to{opacity:1;transform:none}}
+.acc img{width:34px;height:60px;border-radius:7px;object-fit:cover}
+.acc .grow{flex:1}
+.acc small{display:block;color:var(--discret);font-size:11px;margin-top:2px}
+.acc.ghost{box-shadow:inset 0 0 0 1px dashed var(--filet2);background:transparent;color:var(--discret);border:1px dashed var(--filet2)}
+.q{display:grid;grid-template-columns:150px 1fr;gap:18px}
+.q video,.q img{width:150px;aspect-ratio:9/16;border-radius:14px;object-fit:cover;background:#000}
+.q .meta{display:flex;flex-direction:column;gap:12px;font-size:12px}
+.q .meta b{font:700 16px/1.25 Mont,sans-serif;color:var(--glace);letter-spacing:-.02em}
+.state{position:relative;height:26px}
+.state span{position:absolute;left:0;top:0;font-size:11px;padding:5px 10px;border-radius:999px;white-space:nowrap;opacity:0}
+.state .a{background:var(--bleu);color:#fff}
+.state .b{background:rgb(10 80 255/.16);color:var(--b300)}
+.state .c{background:rgb(61 220 151/.12);color:#7be3b5}
+.win[data-s="2"] .state .a{animation:st 6s infinite 0s}
+.win[data-s="2"] .state .b{animation:st 6s infinite 2s}
+.win[data-s="2"] .state .c{animation:st 6s infinite 4s}
+@keyframes st{0%{opacity:0;transform:translateY(6px)}5%,30%{opacity:1;transform:none}36%,100%{opacity:0;transform:translateY(-6px)}}
+.fakebtn{align-self:flex-start;padding:9px 14px;border-radius:9px;background:var(--machine);color:#fff;font-size:11.5px;position:relative}
+.win[data-s="2"] .fakebtn::after{content:"";position:absolute;inset:-4px;border-radius:12px;box-shadow:0 0 0 2px rgb(127 174 255/.6);opacity:0;animation:press 6s infinite}
+@keyframes press{0%,22%{opacity:0;transform:scale(.9)}28%{opacity:1;transform:scale(1)}34%,100%{opacity:0;transform:scale(1.15)}}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpi{padding:14px;border-radius:14px;background:var(--carte2);box-shadow:inset 0 0 0 1px var(--filet)}
+.kpi small{display:block;font-size:10.5px;color:var(--discret)}
+.kpi b{display:block;margin-top:6px;font:800 24px/1 Mont,sans-serif;color:var(--glace);letter-spacing:-.04em}
+.chart{margin-top:16px;height:200px;border-radius:14px;background:var(--carte2);box-shadow:inset 0 0 0 1px var(--filet);display:flex;align-items:flex-end;gap:6px;padding:16px}
+.chart i{flex:1;border-radius:5px 5px 0 0;background:linear-gradient(0deg,#0a50ff,#7faeff);height:var(--h);transform:scaleY(0);transform-origin:bottom;transition:transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i) * .05s)}
+.win[data-s="3"] .chart i{transform:scaleY(1)}
+
+/* prix : bordure lumineuse qui tourne */
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+.price::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ang),transparent 0 70%,#7faeff 82%,#fff 86%,#7faeff 90%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:spin 6s linear infinite;pointer-events:none}
+@keyframes spin{to{--ang:360deg}}
+
+/* fin + pied de page */
+.final .beam2{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(900px,100%);height:70%;display:flex;align-items:flex-end;justify-content:center;gap:9px;pointer-events:none;opacity:.6;-webkit-mask:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent);mask:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent)}
+.final .beam2 i{flex:0 1 9px;min-width:3px;border-radius:6px 6px 0 0;background:linear-gradient(0deg,#4788ff 0%,#0a50ff 30%,rgb(10 80 255/0) 100%);height:var(--h);transform-origin:bottom;animation:pulse 3.2s ease-in-out infinite;animation-delay:var(--d)}
+footer{position:relative;border-top:1px solid var(--filet);padding:0;overflow:hidden;font-size:13px;color:var(--discret)}
+.foot{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding-top:64px;padding-bottom:20px}
+.foot p{max-width:300px;margin-top:16px;line-height:1.6}
+.foot h5{margin:0 0 14px;font:500 12.5px Plex,monospace;color:var(--glace);letter-spacing:-.01em}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--glace)}
+.wordmark{font:800 clamp(40px,14.6vw,250px)/.8 Mont,sans-serif;letter-spacing:-.065em;text-align:center;white-space:nowrap;background:linear-gradient(180deg,rgb(127 174 255/.55) 0%,rgb(10 80 255/.25) 45%,rgb(5 7 13/0) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;margin:30px 0 -0.14em;user-select:none}
+.foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;padding-top:18px;padding-bottom:26px;border-top:1px solid var(--filet);font-size:11.5px;position:relative;z-index:1;background:var(--nuit)}
 
 /* apparition au chargement */
 .rise{opacity:0;transform:translateY(18px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
@@ -202,6 +276,11 @@ footer .legal{flex-basis:100%;font-size:11.5px;opacity:.8}
 @keyframes rise{to{opacity:1;transform:none}}
 
 @media (max-width:1000px){
+  .story{grid-template-columns:minmax(0,1fr);gap:0}
+  .stage{display:none}
+  .sstep{min-height:0;opacity:1;padding:26px 0;border-top:1px solid var(--filet)}
+  .sstep .ui{display:block;margin-top:6px}
+  .foot{grid-template-columns:1fr 1fr}
   .nav ul{display:none}
   .nav .btn{margin-left:auto}
   .facts .wrap{grid-template-columns:repeat(2,1fr)}
@@ -226,9 +305,12 @@ footer .legal{flex-basis:100%;font-size:11.5px;opacity:.8}
   .price{padding:30px 24px}
   .price .amount b{font-size:68px}
   .faq .a{padding-right:0}
-  footer nav{margin-left:0}
+  .foot{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){
+  .hero h1 .w{animation:none;opacity:1;transform:none;filter:none}
+  .price::before,.final .beam2 i{animation:none}
+  .acc{animation:none!important;opacity:1;transform:none}
   .track,.beam i{animation:none}
   .rise{animation:none;opacity:1;transform:none}
   html{scroll-behavior:auto}
@@ -254,7 +336,7 @@ footer .legal{flex-basis:100%;font-size:11.5px;opacity:.8}
 <section class="hero">
   <div class="wrap">
     <div class="pill rise"><b></b>L'app Windows qui crée et publie tes vidéos TikTok</div>
-    <h1 class="rise d1"><span>Tes comptes TikTok tournent sans toi.</span></h1>
+    <h1 id="h1"><span>Tes comptes TikTok tournent sans toi.</span></h1>
     <p class="lead rise d2">Cash Machine crée chaque jour des vidéos de plus d'une minute pour chacun de tes comptes, te les montre, puis les publie à l'heure prévue. Toi, tu choisis les thèmes et tu valides.</p>
     <div class="cta-row rise d3">
       <a class="btn btn-main" href="#prix">Obtenir Cash Machine</a>
@@ -266,7 +348,7 @@ footer .legal{flex-basis:100%;font-size:11.5px;opacity:.8}
   <div class="machine rise d4" aria-label="Exemples de vidéos créées par Cash Machine">
     <div class="beam" id="beam" aria-hidden="true"></div>
     <div class="belt">
-      <div class="track" id="track"></div>
+      <div class="tilt" id="tilt"><div class="track" id="track"></div></div>
     </div>
   </div>
 </section>
@@ -287,7 +369,7 @@ footer .legal{flex-basis:100%;font-size:11.5px;opacity:.8}
       <p>La plupart des comptes ne tiennent pas le rythme. Une vidéo par jour, sur plusieurs comptes, en dépassant la minute : c'est là que tout s'arrête.</p>
     </div>
     <div class="pain">
-      <div class="card">
+      <div class="card spot">
         <div class="cal-h"><span>Décembre, compte géo</span><span>3 vidéos sur 14</span></div>
         <div class="cal" aria-hidden="true">
           <div class="ok">1</div><div class="ok">2</div><div class="x">3</div><div class="x">4</div><div class="x">5</div><div class="ok">6</div><div class="x">7</div>
@@ -295,7 +377,7 @@ footer .legal{flex-basis:100%;font-size:11.5px;opacity:.8}
         </div>
         <p class="cap">Deux jours de motivation, puis le calendrier se vide.</p>
       </div>
-      <div class="card">
+      <div class="card spot">
         <div class="cal-h"><span>Durée de la vidéo</span><span>Monétisable ?</span></div>
         <div class="timer"><b>0:58</b><span style="color:#ff9b9b;font-size:13px">non</span></div>
         <div class="bar"><i style="width:95%;background:#ff7a7a"></i></div>
@@ -303,7 +385,7 @@ footer .legal{flex-basis:100%;font-size:11.5px;opacity:.8}
         <div class="bar"><i style="width:100%;background:linear-gradient(90deg,#0a50ff,#7faeff)"></i></div>
         <p class="cap">Trois secondes trop court, et la vidéo ne rapporte rien.</p>
       </div>
-      <div class="card">
+      <div class="card spot">
         <div class="note"><small>Notes, 23:47</small>Idée de vidéo pour demain ?? Trouver une musique. Monter. Sous-titres.</div>
         <div class="note"><small>Notes, 23:52</small>Et pour le 2ᵉ compte… on verra demain.</div>
         <div class="note"><small>Notes, 00:10</small>Toujours pas posté.</div>
@@ -320,22 +402,22 @@ footer .legal{flex-basis:100%;font-size:11.5px;opacity:.8}
       <p>Des formats qu'on regarde jusqu'au bout et qui donnent envie de commenter. Ces extraits sortent tels quels de l'app.</p>
     </div>
     <div class="formats">
-      <article class="fmt">
+      <article class="fmt spot">
         <div class="vid"><video data-src="{A}/v/marble.mp4" poster="{A}/v/marble.jpg" muted loop playsinline preload="none" aria-label="Exemple de vidéo bille musicale"></video></div>
         <h3>Bille musicale</h3>
         <p>Une bille rebondit sur des lames et joue un air connu, une note à chaque choc.</p>
       </article>
-      <article class="fmt">
+      <article class="fmt spot">
         <div class="vid"><video data-src="{A}/v/rings.mp4" poster="{A}/v/rings.jpg" muted loop playsinline preload="none" aria-label="Exemple de vidéo anneaux"></video></div>
         <h3>Anneaux</h3>
         <p>Une balle prisonnière d'anneaux qui tournent. Chaque sortie casse un anneau.</p>
       </article>
-      <article class="fmt">
+      <article class="fmt spot">
         <div class="vid"><video data-src="{A}/v/geo.mp4" poster="{A}/v/geo.jpg" muted loop playsinline preload="none" aria-label="Exemple de quiz de géographie"></video></div>
         <h3>Quiz géo</h3>
         <p>Devine le pays à sa forme, puis le globe révèle où il se trouve, avec sa capitale.</p>
       </article>
-      <article class="fmt">
+      <article class="fmt spot">
         <div class="vid"><video data-src="{A}/v/explain.mp4" poster="{A}/v/explain.jpg" muted loop playsinline preload="none" aria-label="Exemple de vidéo explicative narrée"></video></div>
         <h3>Sujet libre narré</h3>
         <p>Claude écrit et illustre une explication sur ton thème, une voix la raconte.</p>
@@ -350,34 +432,71 @@ footer .legal{flex-basis:100%;font-size:11.5px;opacity:.8}
       <h2>Trois étapes, puis la machine tourne.</h2>
       <p>Tu règles chaque compte une fois. Ensuite, l'app prépare les vidéos à l'avance et les publie dans tes créneaux.</p>
     </div>
-    <div class="steps">
-      <div class="step">
-        <div class="n">1</div>
-        <h3>Crée un compte par thème</h3>
-        <p>Choisis le format, la langue, le style et des vidéos de référence. Tu peux corriger le style en une phrase.</p>
-        <div class="ui" aria-hidden="true">
+    <div class="story">
+      <div>
+        <div class="sstep" data-step="1">
+          <div class="n">1</div>
+          <h3>Crée un compte par thème</h3>
+          <p>Choisis le format, la langue, la voix et des vidéos de référence. Tu peux corriger le style en une phrase, Claude ajuste les réglages.</p>
+          <div class="ui" aria-hidden="true">
           <div class="row"><span class="dot"></span><span class="grow">Bille musicale</span><span class="chip">EN</span></div>
           <div class="row"><span class="dot" style="background:linear-gradient(135deg,#1f9d77,#0a50ff)"></span><span class="grow">Quiz géo</span><span class="chip">FR</span></div>
           <div class="row"><span class="dot" style="background:linear-gradient(135deg,#d946ef,#0a50ff)"></span><span class="grow">Anneaux</span><span class="chip">EN</span></div>
         </div>
-      </div>
-      <div class="step">
-        <div class="n">2</div>
-        <h3>Regarde et valide</h3>
-        <p>Chaque vidéo t'attend dans la file. Tu la valides, tu la refais ou tu demandes un autre sujet. Ou tu laisses tout partir seul.</p>
-        <div class="ui" aria-hidden="true">
+        </div>
+        <div class="sstep" data-step="2">
+          <div class="n">2</div>
+          <h3>Regarde et valide</h3>
+          <p>Chaque vidéo t'attend dans la file. Tu la valides, tu la refais ou tu demandes un autre sujet. Ou tu laisses tout partir seul.</p>
+          <div class="ui" aria-hidden="true">
           <div class="row"><span class="grow">Pays à deviner, niveau expert</span><span class="chip do">À valider</span></div>
           <div class="row"><span class="grow">Le stylo bille, sous le capot</span><span class="chip">Demain 18:12</span></div>
           <div class="row"><span class="grow">Will it escape ?</span><span class="chip ok">Publiée</span></div>
         </div>
-      </div>
-      <div class="step">
-        <div class="n">3</div>
-        <h3>Elle publie et elle compte</h3>
-        <p>La vidéo part à une heure différente chaque jour dans ton créneau. Vues, likes et commentaires remontent dans l'app.</p>
-        <div class="ui" aria-hidden="true">
+        </div>
+        <div class="sstep" data-step="3">
+          <div class="n">3</div>
+          <h3>Elle publie et elle compte</h3>
+          <p>La vidéo part à une heure différente chaque jour dans ton créneau. Vues, likes, commentaires et abonnés remontent dans l'app.</p>
+          <div class="ui" aria-hidden="true">
           <div class="row" style="justify-content:space-between"><span class="grow">Vues, 30 jours</span><span class="sw"></span></div>
           <div class="spark"><i style="height:18%"></i><i style="height:26%"></i><i style="height:22%"></i><i style="height:38%"></i><i style="height:34%"></i><i style="height:52%"></i><i style="height:47%"></i><i style="height:66%"></i><i style="height:61%"></i><i style="height:80%"></i><i style="height:74%"></i><i style="height:100%"></i></div>
+        </div>
+        </div>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="win" id="win" data-s="1">
+          <aside>
+            <img src="{A}/logo.svg" alt="">
+            <span class="cur">Aujourd'hui</span><span>Vidéos</span><span>Planning</span><span>Statistiques</span><span>Réglages</span>
+            <div class="bar2">Machine lancée <span class="sw"></span></div>
+          </aside>
+          <div class="pane p1">
+            <h4>Tes comptes</h4>
+            <div class="acc" style="--i:0"><img src="{A}/v/marble.jpg" alt=""><div class="grow">Bille musicale<small>1 par jour, 18 h à 21 h</small></div><span class="chip">EN</span></div>
+            <div class="acc" style="--i:1"><img src="{A}/v/geo.jpg" alt=""><div class="grow">Quiz géo<small>2 par jour, 12 h à 20 h</small></div><span class="chip">FR</span></div>
+            <div class="acc" style="--i:2"><img src="{A}/v/rings.jpg" alt=""><div class="grow">Anneaux<small>1 par jour, 17 h à 19 h</small></div><span class="chip">EN</span></div>
+            <div class="acc ghost" style="--i:3">+ Ajouter un compte</div>
+          </div>
+          <div class="pane p2">
+            <h4>À valider</h4>
+            <div class="q">
+              <img src="{A}/v/geo.jpg" alt="">
+              <div class="meta">
+                <b>Devine le pays rien qu'à sa forme</b>
+                <span style="color:var(--discret)">Quiz géo, 1:03</span>
+                <div class="state"><span class="a">À valider</span><span class="b">Programmée, aujourd'hui 18:12</span><span class="c">Publiée sur TikTok</span></div>
+                <span class="fakebtn">Valider</span>
+                <span style="color:var(--discret);line-height:1.5">Ou « Refaire », « Autre idée », et une note pour les prochaines vidéos.</span>
+              </div>
+            </div>
+          </div>
+          <div class="pane p3">
+            <h4>Statistiques</h4>
+            <div class="kpis"><div class="kpi"><small>Vues</small><b data-count="184200">0</b></div><div class="kpi"><small>Likes</small><b data-count="12900">0</b></div><div class="kpi"><small>Abonnés</small><b data-count="2310">0</b></div></div>
+            <div class="chart"><i style="--h:14%;--i:0"></i><i style="--h:20%;--i:1"></i><i style="--h:17%;--i:2"></i><i style="--h:26%;--i:3"></i><i style="--h:24%;--i:4"></i><i style="--h:33%;--i:5"></i><i style="--h:30%;--i:6"></i><i style="--h:41%;--i:7"></i><i style="--h:38%;--i:8"></i><i style="--h:52%;--i:9"></i><i style="--h:47%;--i:10"></i><i style="--h:58%;--i:11"></i><i style="--h:55%;--i:12"></i><i style="--h:66%;--i:13"></i><i style="--h:61%;--i:14"></i><i style="--h:74%;--i:15"></i><i style="--h:70%;--i:16"></i><i style="--h:83%;--i:17"></i><i style="--h:79%;--i:18"></i><i style="--h:92%;--i:19"></i><i style="--h:88%;--i:20"></i><i style="--h:100%;--i:21"></i></div>
+            <p style="margin-top:12px;font-size:11px;color:var(--discret)">Exemple d'affichage, chiffres fictifs.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -391,32 +510,32 @@ footer .legal{flex-basis:100%;font-size:11.5px;opacity:.8}
       <p>Pensée pour tourner tous les jours sans surveillance, sur ton propre ordinateur.</p>
     </div>
     <div class="feats">
-      <div class="feat">
+      <div class="feat spot">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
         <h3>Planning par compte</h3>
         <p>Nombre de vidéos par jour, jours de la semaine et créneau horaire. L'heure exacte varie chaque jour.</p>
       </div>
-      <div class="feat">
+      <div class="feat spot">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a4 4 0 0 1 4 4v4a4 4 0 0 1-8 0V7a4 4 0 0 1 4-4z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
         <h3>Voix off naturelles</h3>
         <p>Une voix ElevenLabs différente par compte, synchronisée mot à mot avec les sous-titres.</p>
       </div>
-      <div class="feat">
+      <div class="feat spot">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
         <h3>Statistiques réunies</h3>
         <p>Vues, likes, commentaires, partages et abonnés, au total, par compte et par vidéo.</p>
       </div>
-      <div class="feat">
+      <div class="feat spot">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         <h3>Tu diriges en une phrase</h3>
         <p>« Des pays plus difficiles », « une bille plus grosse » : Claude ajuste les réglages du compte.</p>
       </div>
-      <div class="feat">
+      <div class="feat spot">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
         <h3>Connexion officielle</h3>
         <p>Tu relies chaque compte par la page de connexion de TikTok. Ton mot de passe n'est jamais demandé.</p>
       </div>
-      <div class="feat">
+      <div class="feat spot">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
         <h3>Mises à jour automatiques</h3>
         <p>Les nouveaux formats et améliorations s'installent en un clic, depuis l'app.</p>
@@ -503,6 +622,7 @@ footer .legal{flex-basis:100%;font-size:11.5px;opacity:.8}
 </section>
 
 <section class="final">
+  <div class="beam2" id="beam2" aria-hidden="true"></div>
   <div class="wrap" style="position:relative">
     <h2>Laisse la machine poster à ta place.</h2>
     <div class="cta-row">
@@ -514,14 +634,28 @@ footer .legal{flex-basis:100%;font-size:11.5px;opacity:.8}
 </main>
 
 <footer>
-  <div class="wrap">
-    <a class="logo" href="#top" style="font-size:16px"><img src="{A}/symbole.svg" alt="" width="24" height="19">Cash Machine</a>
-    <nav>
-      <a href="/terms/">Conditions d'utilisation</a>
-      <a href="/privacy/">Confidentialité</a>
-      <a href="mailto:contact@getcashmachine.com">Contact</a>
-    </nav>
-    <p class="legal">Cash Machine n'est ni affilié à TikTok, ni approuvé par TikTok. TikTok est une marque de ByteDance. © 2026 Cash Machine.</p>
+  <div class="wrap foot">
+    <div>
+      <a class="logo" href="#top"><img src="{A}/symbole.svg" alt="" width="30" height="24">Cash Machine</a>
+      <p>L'app Windows qui crée et publie des vidéos TikTok de plus d'une minute, pour chacun de tes comptes.</p>
+    </div>
+    <div>
+      <h5>Produit</h5>
+      <ul><li><a href="#formats">Formats</a></li><li><a href="#fonctionnement">Fonctionnement</a></li><li><a href="#prix">Prix</a></li><li><a href="#faq">Questions</a></li></ul>
+    </div>
+    <div>
+      <h5>Légal</h5>
+      <ul><li><a href="/terms/">Conditions d'utilisation</a></li><li><a href="/privacy/">Confidentialité</a></li></ul>
+    </div>
+    <div>
+      <h5>Contact</h5>
+      <ul><li><a href="mailto:contact@getcashmachine.com">contact@getcashmachine.com</a></li></ul>
+    </div>
+  </div>
+  <div class="wordmark" aria-hidden="true">Cash Machine</div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 Cash Machine</span>
+    <span>Cash Machine n'est ni affilié à TikTok, ni approuvé par TikTok. TikTok est une marque de ByteDance.</span>
   </div>
 </footer>
 
@@ -573,6 +707,36 @@ footer .legal{flex-basis:100%;font-size:11.5px;opacity:.8}
     });
   }, {rootMargin:'120px'});
   document.querySelectorAll('video[data-src]').forEach(function(v){ io.observe(v); });
+
+  // Titre : les mots arrivent un par un
+  var h1 = document.querySelector('#h1 span');
+  if (h1 && !reduce) h1.innerHTML = h1.textContent.split(' ').map(function(w, i){ return '<span class="w" style="--i:' + i + '">' + w + '</span>'; }).join(' ');
+
+  // Défilé en relief qui suit légèrement la souris
+  var tilt = document.getElementById('tilt'), mach = document.querySelector('.machine');
+  if (tilt && !reduce && window.matchMedia('(pointer:fine)').matches) {
+    mach.addEventListener('mousemove', function(e){ var r = mach.getBoundingClientRect(); tilt.style.setProperty('--ry', (((e.clientX - r.left) / r.width - .5) * 6).toFixed(2) + 'deg'); tilt.style.setProperty('--rx', (((e.clientY - r.top) / r.height - .5) * -4).toFixed(2) + 'deg'); });
+    mach.addEventListener('mouseleave', function(){ tilt.style.setProperty('--ry', '0deg'); tilt.style.setProperty('--rx', '0deg'); });
+  }
+
+  // Lumière qui suit la souris sur les cartes
+  document.querySelectorAll('.spot').forEach(function(el){
+    el.addEventListener('pointermove', function(e){ var r = el.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+  });
+
+  // Récit : la fenêtre de l'app change avec l'étape lue
+  var win = document.getElementById('win'), steps = document.querySelectorAll('.sstep');
+  var count = function(){ win.querySelectorAll('[data-count]').forEach(function(b){ var to = +b.getAttribute('data-count'), t0 = performance.now(); (function f(t){ var k = Math.min(1, (t - t0) / 1200); b.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))).toLocaleString('fr-FR'); if (k < 1) requestAnimationFrame(f); })(t0); }); };
+  var so = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (!e.isIntersecting) return; steps.forEach(function(x){ x.classList.toggle('on', x === e.target); }); var n = e.target.getAttribute('data-step'); if (win.getAttribute('data-s') !== n) { win.setAttribute('data-s', n); if (n === '3') count(); } });
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  steps.forEach(function(x){ so.observe(x); });
+  steps[0].classList.add('on');
+
+  // Faisceau final
+  var b2 = document.getElementById('beam2'), h2 = '';
+  for (var j = 0; j < 44; j++) { var xx = Math.abs(j - 21.5) / 22; h2 += '<i style="--h:' + Math.max(10, Math.round((1 - xx * xx) * 100 * (0.5 + 0.5 * Math.abs(Math.sin(j * 2.3))))) + '%;--d:' + (-(j * 0.17) % 3.2).toFixed(2) + 's"></i>'; }
+  b2.innerHTML = h2;
 })();
 </script>
 </body>
