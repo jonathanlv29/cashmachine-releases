@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cash Machine · Des vidéos TikTok de plus d'une minute, créées et publiées pour toi</title>
+<meta name="description" content="Cash Machine est une app Windows qui crée chaque jour des vidéos TikTok de plus d'une minute pour chacun de tes comptes, te les fait valider, puis les publie à l'heure prévue.">
+<meta property="og:title" content="Cash Machine">
+<meta property="og:description" content="Des vidéos TikTok de plus d'une minute, créées et publiées pour chacun de tes comptes.">
+<meta property="og:image" content="{A}/v/geo.jpg">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" type="image/png" href="{A}/favicon.png">
+<link rel="apple-touch-icon" href="{A}/apple-touch-icon.png">
+<link rel="preload" href="{A}/f/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{A}/f/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Mont;font-weight:100 900;font-display:swap;src:url({A}/f/montserrat-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Mont;font-weight:100 900;font-display:swap;src:url({A}/f/montserrat-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Plex;font-weight:400;font-display:swap;size-adjust:96%;src:url({A}/f/ibm-plex-mono-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Plex;font-weight:400;font-display:swap;size-adjust:96%;src:url({A}/f/ibm-plex-mono-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Plex;font-weight:500;font-display:swap;size-adjust:96%;src:url({A}/f/ibm-plex-mono-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Plex;font-weight:500;font-display:swap;size-adjust:96%;src:url({A}/f/ibm-plex-mono-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  --nuit:#05070d;--nuit2:#070b16;--carte:#0b0f1a;--carte2:#0e1322;--filet:#1a2236;--filet2:#222c44;
+  --glace:#f2f6ff;--doux:#c6d2ea;--discret:#a6b2cb;
+  --bleu:#0a50ff;--b300:#7faeff;--b400:#4788ff;--b600:#0640e0;--b800:#062688;--b950:#050f33;
+  --machine:linear-gradient(135deg,#3d82ff 0%,#0a50ff 55%,#0640e0 100%);
+  --wrap:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--nuit);color:var(--doux);font:400 15px/1.7 Plex,ui-monospace,Menlo,monospace;letter-spacing:-.02em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Mont,system-ui,sans-serif;font-weight:800;color:var(--glace);letter-spacing:-.045em;margin:0}
+h2{font-size:clamp(34px,4.6vw,58px);line-height:1.02;max-width:17ch}
+h3{font-size:21px;line-height:1.2;letter-spacing:-.03em;font-weight:700}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+:focus-visible{outline:2px solid var(--b300);outline-offset:3px;border-radius:8px}
+
+/* boutons */
+.btn{display:inline-flex;align-items:center;gap:10px;font:500 15px/1 Plex,monospace;letter-spacing:-.02em;text-decoration:none;border-radius:12px;padding:17px 24px;border:0;cursor:pointer;transition:transform .2s ease,filter .2s ease,background .2s ease}
+.btn-main{background:var(--machine);color:#fff;box-shadow:0 10px 40px -10px rgb(10 80 255/.7),inset 0 1px 0 rgb(255 255 255/.25)}
+.btn-main:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.btn-ghost{background:#111727;color:var(--glace);box-shadow:inset 0 0 0 1px var(--filet2)}
+.btn-ghost:hover{background:#151c30}
+.btn[aria-disabled=true]{pointer-events:none;filter:saturate(.4) brightness(.8)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s ease,box-shadow .3s ease}
+.nav.solid{background:rgb(5 7 13/.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--filet)}
+.nav .wrap{display:flex;align-items:center;height:72px;gap:28px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;font:700 19px Mont,sans-serif;color:var(--glace);letter-spacing:-.03em}
+.logo img{width:30px;height:auto}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{text-decoration:none;font-size:13.5px;color:var(--discret);transition:color .2s}
+.nav ul a:hover{color:var(--glace)}
+.nav .btn{padding:12px 18px;font-size:13.5px}
+
+/* hero */
+.hero{position:relative;padding:150px 0 0;overflow:hidden}
+.hero::before{content:"";position:absolute;left:50%;top:-30%;width:1500px;height:1100px;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,rgb(10 80 255/.33) 0%,rgb(6 38 136/.18) 40%,transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;text-align:center}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;border-radius:999px;background:rgb(11 15 26/.8);box-shadow:inset 0 0 0 1px var(--filet2);font-size:12.5px;color:var(--doux)}
+.pill b{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ddc97;box-shadow:0 0 0 4px rgb(61 220 151/.15)}
+.hero h1{font-size:clamp(44px,7vw,90px);line-height:.95;letter-spacing:-.055em;margin:26px auto 0;max-width:13ch}
+.hero h1 span{background:linear-gradient(180deg,#fff 10%,#9fc0ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{max-width:600px;margin:26px auto 0;font-size:16.5px;color:var(--doux)}
+.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.cta-note{margin-top:16px;font-size:12.5px;color:var(--discret)}
+
+/* la machine : faisceau + défilé de téléphones */
+.machine{position:relative;margin-top:56px;height:700px}
+.beam{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(1100px,100%);height:100%;display:flex;align-items:flex-end;justify-content:center;gap:10px;pointer-events:none;-webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.beam i{flex:0 0 10px;border-radius:6px 6px 0 0;background:linear-gradient(0deg,#7faeff 0%,#4788ff 16%,#0a50ff 42%,rgb(10 80 255/0) 100%);opacity:.55;height:var(--h);transform-origin:bottom;animation:pulse 3.2s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes pulse{0%,100%{transform:scaleY(.82)}50%{transform:scaleY(1)}}
+.belt{position:absolute;left:0;right:0;top:40px;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.track{display:flex;gap:34px;width:max-content;animation:roll 46s linear infinite;padding:20px 0 60px}
+@keyframes roll{to{transform:translateX(calc(-50% - 17px))}}
+.phone{flex:0 0 auto;width:250px;aspect-ratio:9/19.5;border-radius:38px;padding:9px;background:linear-gradient(160deg,#2a3352,#0b0f1a 40%,#141a2c);box-shadow:0 40px 80px -30px rgb(0 0 0/.9),0 0 0 1px rgb(255 255 255/.06),inset 0 1px 0 rgb(255 255 255/.12);position:relative}
+.phone:nth-child(odd){transform:translateY(34px)}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;background:#0b0f1a}
+.phone video,.phone .scr>img{width:100%;height:100%;object-fit:cover}
+.phone .tag{position:absolute;left:12px;bottom:12px;right:12px;display:flex;justify-content:space-between;align-items:center;padding:8px 11px;border-radius:12px;background:rgb(5 7 13/.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:11.5px;color:var(--glace)}
+.phone .tag em{font-style:normal;color:var(--b300)}
+.phone .notch{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:70px;height:20px;border-radius:12px;background:#000;z-index:2}
+
+/* bandeau de faits */
+.facts{position:relative;z-index:2;margin-top:-30px;background:linear-gradient(180deg,transparent,var(--nuit) 40%)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--filet);border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px var(--filet)}
+.fact{background:var(--carte);padding:26px 24px}
+.fact strong{display:block;font:800 30px/1 Mont,sans-serif;color:var(--glace);letter-spacing:-.04em}
+.fact span{display:block;margin-top:10px;font-size:13px;color:var(--discret);line-height:1.5}
+
+section{padding:130px 0 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+.head h2{flex:1 1 560px}
+.head p{flex:0 1 400px;color:var(--discret)}
+
+/* problème : cartes façon apps */
+.pain{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:18px;margin-top:56px}
+.card{background:var(--carte);border-radius:22px;box-shadow:inset 0 0 0 1px var(--filet);padding:26px;position:relative;overflow:hidden}
+.card .cap{margin-top:18px;font-size:13px;color:var(--discret)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:6px}
+.cal div{aspect-ratio:1;border-radius:9px;background:var(--carte2);box-shadow:inset 0 0 0 1px var(--filet);display:grid;place-items:center;font-size:11px;color:var(--discret)}
+.cal div.x{background:rgb(255 90 90/.08);box-shadow:inset 0 0 0 1px rgb(255 90 90/.28);color:#ff9b9b}
+.cal div.ok{background:rgb(10 80 255/.16);box-shadow:inset 0 0 0 1px rgb(71 136 255/.45);color:var(--b300)}
+.cal-h{display:flex;justify-content:space-between;font-size:12px;color:var(--discret);margin-bottom:12px}
+.timer{display:flex;align-items:baseline;gap:14px;margin-top:4px}
+.timer b{font:800 64px/1 Mont,sans-serif;letter-spacing:-.05em;color:#ff9b9b}
+.timer b.good{color:var(--glace)}
+.bar{height:8px;border-radius:8px;background:var(--carte2);margin-top:18px;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:8px}
+.note{font-size:13px;color:var(--doux);background:var(--carte2);border-radius:14px;padding:14px 16px;box-shadow:inset 0 0 0 1px var(--filet)}
+.note + .note{margin-top:10px}
+.note small{display:block;color:var(--discret);font-size:11px;margin-bottom:4px}
+
+/* formats */
+.formats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
+.fmt{background:var(--carte);border-radius:24px;box-shadow:inset 0 0 0 1px var(--filet);padding:12px 12px 22px;transition:box-shadow .3s ease,transform .3s ease}
+.fmt:hover{box-shadow:inset 0 0 0 1px var(--filet2),0 30px 60px -30px rgb(10 80 255/.45);transform:translateY(-3px)}
+.fmt .vid{aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#0b0f1a}
+.fmt .vid video,.fmt .vid img{width:100%;height:100%;object-fit:cover}
+.fmt h3{margin:20px 10px 8px}
+.fmt p{margin:0 10px;font-size:13px;color:var(--discret);line-height:1.6}
+
+/* étapes */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px;counter-reset:s}
+.step{min-width:0;background:var(--carte);border-radius:24px;box-shadow:inset 0 0 0 1px var(--filet);padding:28px;display:flex;flex-direction:column;gap:16px}
+.step .n{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgb(10 80 255/.15);box-shadow:inset 0 0 0 1px rgb(71 136 255/.4);color:var(--b300);font-size:13px}
+.step p{font-size:13.5px;color:var(--discret)}
+.ui{margin-top:auto;background:var(--nuit2);border-radius:16px;box-shadow:inset 0 0 0 1px var(--filet);padding:16px;font-size:12px}
+.ui .row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--filet)}
+.ui .row:first-child{border-top:0;padding-top:0}
+.ui .dot{width:22px;height:22px;border-radius:7px;flex:0 0 auto;background:var(--machine)}
+.ui .grow{flex:1;color:var(--doux);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{font-size:10.5px;padding:3px 8px;border-radius:999px;background:rgb(10 80 255/.16);color:var(--b300);white-space:nowrap}
+.chip.do{background:var(--bleu);color:#fff}
+.chip.ok{background:rgb(61 220 151/.12);color:#7be3b5}
+.sw{width:30px;height:18px;border-radius:9px;background:var(--bleu);position:relative;flex:0 0 auto}
+.sw::after{content:"";position:absolute;right:3px;top:3px;width:12px;height:12px;border-radius:50%;background:#fff}
+.spark{display:flex;align-items:flex-end;gap:4px;height:70px;margin-top:6px}
+.spark i{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(0deg,#0a50ff,#7faeff);opacity:.85}
+
+/* fonctions */
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:56px;background:var(--filet);border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px var(--filet)}
+.feat{background:var(--carte);padding:30px 28px}
+.feat svg{width:26px;height:26px;color:var(--b300)}
+.feat h3{font-size:17px;margin:18px 0 8px}
+.feat p{font-size:13.5px;color:var(--discret)}
+
+/* ce qu'il te faut */
+.need{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:start}
+.need ul{list-style:none;margin:0;padding:0}
+.need li{display:flex;gap:16px;padding:20px 0;border-top:1px solid var(--filet)}
+.need li:last-child{border-bottom:1px solid var(--filet)}
+.need li b{flex:0 0 150px;color:var(--glace);font-weight:500}
+.need li span{color:var(--discret);font-size:13.5px}
+
+/* prix */
+.price-wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.price{position:relative;border-radius:28px;padding:40px;background:radial-gradient(130% 100% at 50% 100%,#0a50ff 0%,#062688 34%,#070b18 72%);box-shadow:inset 0 0 0 1px rgb(127 174 255/.25),0 50px 120px -40px rgb(10 80 255/.6);overflow:hidden}
+.price .amount{display:flex;align-items:baseline;gap:12px;margin-top:10px}
+.price .amount b{font:800 88px/1 Mont,sans-serif;letter-spacing:-.06em;color:#fff}
+.price .amount span{color:var(--doux);font-size:14px}
+.price ul{list-style:none;padding:0;margin:28px 0 32px;display:grid;gap:12px}
+.price li{display:flex;gap:12px;font-size:14px;color:var(--glace)}
+.price li svg{flex:0 0 18px;width:18px;height:18px;color:var(--b300);margin-top:3px}
+.price .btn{width:100%;justify-content:center;background:#fff;color:#04103a;box-shadow:0 20px 50px -20px rgb(0 0 0/.6)}
+.price .btn:hover{filter:none;background:#eaf2ff}
+.price .safe{margin-top:16px;font-size:12px;color:var(--doux);text-align:center}
+
+/* faq */
+.faq{margin-top:48px;border-top:1px solid var(--filet)}
+.faq details{border-bottom:1px solid var(--filet)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;padding:24px 0;font:700 18px/1.35 Mont,sans-serif;color:var(--glace);letter-spacing:-.025em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:0 0 26px;height:26px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--filet2);position:relative;transition:transform .25s ease}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:8px;right:8px;top:12px;height:2px;background:var(--b300);border-radius:2px}
+.faq summary i::after{transform:rotate(90deg);transition:transform .25s ease}
+.faq details[open] summary i::after{transform:rotate(0)}
+.faq .a{padding:0 50px 26px 0;color:var(--discret);font-size:14px;max-width:780px}
+.faq .a p + p{margin-top:12px}
+
+/* fin */
+.final{padding:150px 0 110px;text-align:center;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;left:50%;bottom:-420px;width:1400px;height:800px;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,rgb(10 80 255/.4),transparent 70%);pointer-events:none}
+.final h2{margin:0 auto;max-width:15ch;font-size:clamp(40px,6vw,78px)}
+.final .cta-row{margin-top:40px}
+footer{border-top:1px solid var(--filet);padding:34px 0 40px;font-size:12.5px;color:var(--discret)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center}
+footer nav{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:var(--glace)}
+footer .legal{flex-basis:100%;font-size:11.5px;opacity:.8}
+
+/* apparition au chargement */
+.rise{opacity:0;transform:translateY(18px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.18s}.rise.d3{animation-delay:.3s}.rise.d4{animation-delay:.45s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+@media (max-width:1000px){
+  .nav ul{display:none}
+  .nav .btn{margin-left:auto}
+  .facts .wrap{grid-template-columns:repeat(2,1fr)}
+  .pain,.steps{grid-template-columns:minmax(0,1fr)}
+  .formats{grid-template-columns:repeat(2,1fr)}
+  .feats{grid-template-columns:1fr 1fr}
+  .need,.price-wrap{grid-template-columns:1fr;gap:36px}
+}
+@media (max-width:600px){
+  .wrap{padding:0 20px}
+  .hero{padding-top:120px}
+  .logo{white-space:nowrap;font-size:17px}
+  .nav .btn{padding:10px 13px;font-size:12px}
+  .nav .wrap{gap:14px}
+  .machine{height:540px;margin-top:44px}
+  .phone{width:190px;border-radius:30px}
+  .phone .scr{border-radius:23px}
+  section{padding-top:96px}
+  .feats{grid-template-columns:minmax(0,1fr)}
+  .need li{flex-direction:column;gap:4px}
+  .need li b{flex:none}
+  .price{padding:30px 24px}
+  .price .amount b{font-size:68px}
+  .faq .a{padding-right:0}
+  footer nav{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .track,.beam i{animation:none}
+  .rise{animation:none;opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Cash Machine, retour en haut"><img src="{A}/symbole.svg" alt="" width="30" height="24">Cash Machine</a>
+    <ul>
+      <li><a href="#formats">Formats</a></li>
+      <li><a href="#fonctionnement">Fonctionnement</a></li>
+      <li><a href="#prix">Prix</a></li>
+      <li><a href="#faq">Questions</a></li>
+    </ul>
+    <a class="btn btn-main" href="#prix">Obtenir Cash Machine</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="pill rise"><b></b>L'app Windows qui crée et publie tes vidéos TikTok</div>
+    <h1 class="rise d1"><span>Tes comptes TikTok tournent sans toi.</span></h1>
+    <p class="lead rise d2">Cash Machine crée chaque jour des vidéos de plus d'une minute pour chacun de tes comptes, te les montre, puis les publie à l'heure prévue. Toi, tu choisis les thèmes et tu valides.</p>
+    <div class="cta-row rise d3">
+      <a class="btn btn-main" href="#prix">Obtenir Cash Machine</a>
+      <a class="btn btn-ghost" href="#formats">Voir les vidéos</a>
+    </div>
+    <p class="cta-note rise d3">Licence à vie, paiement unique, mises à jour incluses.</p>
+  </div>
+
+  <div class="machine rise d4" aria-label="Exemples de vidéos créées par Cash Machine">
+    <div class="beam" id="beam" aria-hidden="true"></div>
+    <div class="belt">
+      <div class="track" id="track"></div>
+    </div>
+  </div>
+</section>
+
+<div class="facts">
+  <div class="wrap">
+    <div class="fact"><strong>1:01</strong><span>Durée minimale de chaque vidéo, la longueur demandée pour la monétisation.</span></div>
+    <div class="fact"><strong>4</strong><span>Formats prêts à l'emploi, de la bille musicale au sujet libre narré.</span></div>
+    <div class="fact"><strong>∞</strong><span>Comptes, chacun avec son thème, son style et ses horaires.</span></div>
+    <div class="fact"><strong>0</strong><span>Montage à faire. Tu regardes, tu valides, la machine publie.</span></div>
+  </div>
+</div>
+
+<section id="probleme">
+  <div class="wrap">
+    <div class="head">
+      <h2>Poster tous les jours, c'est un deuxième métier.</h2>
+      <p>La plupart des comptes ne tiennent pas le rythme. Une vidéo par jour, sur plusieurs comptes, en dépassant la minute : c'est là que tout s'arrête.</p>
+    </div>
+    <div class="pain">
+      <div class="card">
+        <div class="cal-h"><span>Décembre, compte géo</span><span>3 vidéos sur 14</span></div>
+        <div class="cal" aria-hidden="true">
+          <div class="ok">1</div><div class="ok">2</div><div class="x">3</div><div class="x">4</div><div class="x">5</div><div class="ok">6</div><div class="x">7</div>
+          <div class="x">8</div><div class="x">9</div><div class="x">10</div><div class="x">11</div><div class="x">12</div><div class="x">13</div><div class="x">14</div>
+        </div>
+        <p class="cap">Deux jours de motivation, puis le calendrier se vide.</p>
+      </div>
+      <div class="card">
+        <div class="cal-h"><span>Durée de la vidéo</span><span>Monétisable ?</span></div>
+        <div class="timer"><b>0:58</b><span style="color:#ff9b9b;font-size:13px">non</span></div>
+        <div class="bar"><i style="width:95%;background:#ff7a7a"></i></div>
+        <div class="timer" style="margin-top:22px"><b class="good">1:03</b><span style="color:var(--b300);font-size:13px">oui</span></div>
+        <div class="bar"><i style="width:100%;background:linear-gradient(90deg,#0a50ff,#7faeff)"></i></div>
+        <p class="cap">Trois secondes trop court, et la vidéo ne rapporte rien.</p>
+      </div>
+      <div class="card">
+        <div class="note"><small>Notes, 23:47</small>Idée de vidéo pour demain ?? Trouver une musique. Monter. Sous-titres.</div>
+        <div class="note"><small>Notes, 23:52</small>Et pour le 2ᵉ compte… on verra demain.</div>
+        <div class="note"><small>Notes, 00:10</small>Toujours pas posté.</div>
+        <p class="cap">Chaque vidéo, c'est une idée, un montage et une publication.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="formats">
+  <div class="wrap">
+    <div class="head">
+      <h2>Quatre formats qui retiennent l'attention.</h2>
+      <p>Des formats qu'on regarde jusqu'au bout et qui donnent envie de commenter. Ces extraits sortent tels quels de l'app.</p>
+    </div>
+    <div class="formats">
+      <article class="fmt">
+        <div class="vid"><video data-src="{A}/v/marble.mp4" poster="{A}/v/marble.jpg" muted loop playsinline preload="none" aria-label="Exemple de vidéo bille musicale"></video></div>
+        <h3>Bille musicale</h3>
+        <p>Une bille rebondit sur des lames et joue un air connu, une note à chaque choc.</p>
+      </article>
+      <article class="fmt">
+        <div class="vid"><video data-src="{A}/v/rings.mp4" poster="{A}/v/rings.jpg" muted loop playsinline preload="none" aria-label="Exemple de vidéo anneaux"></video></div>
+        <h3>Anneaux</h3>
+        <p>Une balle prisonnière d'anneaux qui tournent. Chaque sortie casse un anneau.</p>
+      </article>
+      <article class="fmt">
+        <div class="vid"><video data-src="{A}/v/geo.mp4" poster="{A}/v/geo.jpg" muted loop playsinline preload="none" aria-label="Exemple de quiz de géographie"></video></div>
+        <h3>Quiz géo</h3>
+        <p>Devine le pays à sa forme, puis le globe révèle où il se trouve, avec sa capitale.</p>
+      </article>
+      <article class="fmt">
+        <div class="vid"><video data-src="{A}/v/explain.mp4" poster="{A}/v/explain.jpg" muted loop playsinline preload="none" aria-label="Exemple de vidéo explicative narrée"></video></div>
+        <h3>Sujet libre narré</h3>
+        <p>Claude écrit et illustre une explication sur ton thème, une voix la raconte.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="fonctionnement">
+  <div class="wrap">
+    <div class="head">
+      <h2>Trois étapes, puis la machine tourne.</h2>
+      <p>Tu règles chaque compte une fois. Ensuite, l'app prépare les vidéos à l'avance et les publie dans tes créneaux.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="n">1</div>
+        <h3>Crée un compte par thème</h3>
+        <p>Choisis le format, la langue, le style et des vidéos de référence. Tu peux corriger le style en une phrase.</p>
+        <div class="ui" aria-hidden="true">
+          <div class="row"><span class="dot"></span><span class="grow">Bille musicale</span><span class="chip">EN</span></div>
+          <div class="row"><span class="dot" style="background:linear-gradient(135deg,#1f9d77,#0a50ff)"></span><span class="grow">Quiz géo</span><span class="chip">FR</span></div>
+          <div class="row"><span class="dot" style="background:linear-gradient(135deg,#d946ef,#0a50ff)"></span><span class="grow">Anneaux</span><span class="chip">EN</span></div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <h3>Regarde et valide</h3>
+        <p>Chaque vidéo t'attend dans la file. Tu la valides, tu la refais ou tu demandes un autre sujet. Ou tu laisses tout partir seul.</p>
+        <div class="ui" aria-hidden="true">
+          <div class="row"><span class="grow">Pays à deviner, niveau expert</span><span class="chip do">À valider</span></div>
+          <div class="row"><span class="grow">Le stylo bille, sous le capot</span><span class="chip">Demain 18:12</span></div>
+          <div class="row"><span class="grow">Will it escape ?</span><span class="chip ok">Publiée</span></div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <h3>Elle publie et elle compte</h3>
+        <p>La vidéo part à une heure différente chaque jour dans ton créneau. Vues, likes et commentaires remontent dans l'app.</p>
+        <div class="ui" aria-hidden="true">
+          <div class="row" style="justify-content:space-between"><span class="grow">Vues, 30 jours</span><span class="sw"></span></div>
+          <div class="spark"><i style="height:18%"></i><i style="height:26%"></i><i style="height:22%"></i><i style="height:38%"></i><i style="height:34%"></i><i style="height:52%"></i><i style="height:47%"></i><i style="height:66%"></i><i style="height:61%"></i><i style="height:80%"></i><i style="height:74%"></i><i style="height:100%"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <h2>Tout ce qu'il faut, dans une seule app.</h2>
+      <p>Pensée pour tourner tous les jours sans surveillance, sur ton propre ordinateur.</p>
+    </div>
+    <div class="feats">
+      <div class="feat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
+        <h3>Planning par compte</h3>
+        <p>Nombre de vidéos par jour, jours de la semaine et créneau horaire. L'heure exacte varie chaque jour.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a4 4 0 0 1 4 4v4a4 4 0 0 1-8 0V7a4 4 0 0 1 4-4z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        <h3>Voix off naturelles</h3>
+        <p>Une voix ElevenLabs différente par compte, synchronisée mot à mot avec les sous-titres.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        <h3>Statistiques réunies</h3>
+        <p>Vues, likes, commentaires, partages et abonnés, au total, par compte et par vidéo.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <h3>Tu diriges en une phrase</h3>
+        <p>« Des pays plus difficiles », « une bille plus grosse » : Claude ajuste les réglages du compte.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        <h3>Connexion officielle</h3>
+        <p>Tu relies chaque compte par la page de connexion de TikTok. Ton mot de passe n'est jamais demandé.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+        <h3>Mises à jour automatiques</h3>
+        <p>Les nouveaux formats et améliorations s'installent en un clic, depuis l'app.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap need">
+    <div>
+      <h2>Ce qu'il te faut pour démarrer.</h2>
+      <p style="margin-top:22px;color:var(--discret);max-width:420px">Cash Machine tourne sur ton ordinateur et utilise tes propres comptes. Tu gardes la main sur tout, et tu paies directement les services que tu utilises.</p>
+    </div>
+    <ul>
+      <li><b>Un PC Windows</b><span>Windows 10 ou 11. L'app doit être ouverte pour préparer et publier les vidéos.</span></li>
+      <li><b>Des comptes TikTok</b><span>Un compte par thème. Tu les relies à l'app depuis la page de connexion de TikTok.</span></li>
+      <li><b>Une clé Claude</b><span>Pour écrire les sujets et les scripts. Facturée à l'usage par Anthropic, sur ton propre compte.</span></li>
+      <li><b>Une clé ElevenLabs</b><span>En option, pour les voix off. Sans elle, les vidéos sortent avec la musique seule.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="prix">
+  <div class="wrap price-wrap">
+    <div>
+      <h2>Une licence, à vie.</h2>
+      <p style="margin-top:22px;color:var(--discret);max-width:440px">Un seul paiement, sans abonnement. Ta clé de licence active l'app sur ton ordinateur, et toutes les mises à jour sont incluses.</p>
+    </div>
+    <div class="price">
+      <p style="color:var(--doux);font-size:13.5px">Cash Machine, licence à vie</p>
+      <div class="amount"><b data-price>97 €</b><span>paiement unique</span></div>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Les 4 formats, comptes illimités</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Publication automatique et planning</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Statistiques de tous tes comptes</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Toutes les mises à jour, sans frais</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Une licence pour un ordinateur</li>
+      </ul>
+      <a class="btn" data-buy href="#prix">Obtenir Cash Machine</a>
+      <p class="safe" data-buy-note>Paiement sécurisé. Ta clé de licence et le lien de téléchargement arrivent par e-mail.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions fréquentes.</h2>
+    <div class="faq">
+      <details>
+        <summary>Est-ce que je vais gagner de l'argent ?<i></i></summary>
+        <div class="a"><p>Cash Machine te fait gagner le temps de création et de publication. Les revenus, eux, dépendent de l'audience que tes comptes obtiennent, et personne ne peut te les promettre.</p><p>Pour être rémunéré par le Creator Rewards Program de TikTok, un compte doit notamment avoir au moins 10 000 abonnés et 100 000 vues sur les 30 derniers jours, et publier des vidéos de plus d'une minute. Les conditions sont fixées par TikTok et peuvent changer.</p></div>
+      </details>
+      <details>
+        <summary>Comment Cash Machine publie-t-il sur TikTok ?<i></i></summary>
+        <div class="a"><p>Tu relies chaque compte depuis la page de connexion officielle de TikTok, puis l'app publie les vidéos que tu as validées à l'heure prévue. Ton mot de passe TikTok n'est jamais demandé, et tu peux délier un compte à tout moment.</p></div>
+      </details>
+      <details>
+        <summary>Les vidéos sont-elles indiquées comme créées avec l'IA ?<i></i></summary>
+        <div class="a"><p>Oui. Les vidéos avec une voix générée portent toujours le label « contenu généré par IA » de TikTok, et tu peux l'activer pour toutes les autres. C'est la règle de TikTok, et l'app la respecte.</p></div>
+      </details>
+      <details>
+        <summary>Combien coûtent Claude et ElevenLabs ?<i></i></summary>
+        <div class="a"><p>Claude est facturé à l'usage par Anthropic, sur ton compte. ElevenLabs propose des abonnements selon le nombre de caractères lus. Ces coûts dépendent du nombre de vidéos et de comptes, et tu les suis directement chez eux.</p></div>
+      </details>
+      <details>
+        <summary>Combien de comptes puis-je gérer ?<i></i></summary>
+        <div class="a"><p>Autant que tu veux. Chaque compte a son format, son style, sa langue, sa voix et ses horaires. TikTok demande une adresse e-mail et souvent un numéro de téléphone différents pour chaque compte.</p></div>
+      </details>
+      <details>
+        <summary>Ça marche sur Mac ?<i></i></summary>
+        <div class="a"><p>Pas pour l'instant : Cash Machine est une app Windows (10 ou 11).</p></div>
+      </details>
+      <details>
+        <summary>Je change d'ordinateur, comment déplacer ma licence ?<i></i></summary>
+        <div class="a"><p>Une licence s'active sur un seul ordinateur. Pour la déplacer, désactive-la dans les réglages de l'app sur l'ancien PC, ou depuis ton espace client, puis entre ta clé sur le nouveau.</p></div>
+      </details>
+      <details>
+        <summary>J'ai une autre question.<i></i></summary>
+        <div class="a"><p>Écris-nous à <a href="mailto:contact@getcashmachine.com">contact@getcashmachine.com</a>, on te répond rapidement.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap" style="position:relative">
+    <h2>Laisse la machine poster à ta place.</h2>
+    <div class="cta-row">
+      <a class="btn btn-main" href="#prix">Obtenir Cash Machine</a>
+    </div>
+    <p class="cta-note">Licence à vie, paiement unique.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top" style="font-size:16px"><img src="{A}/symbole.svg" alt="" width="24" height="19">Cash Machine</a>
+    <nav>
+      <a href="/terms/">Conditions d'utilisation</a>
+      <a href="/privacy/">Confidentialité</a>
+      <a href="mailto:contact@getcashmachine.com">Contact</a>
+    </nav>
+    <p class="legal">Cash Machine n'est ni affilié à TikTok, ni approuvé par TikTok. TikTok est une marque de ByteDance. © 2026 Cash Machine.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Lien de paiement : à remplir quand la boutique est prête.
+  var CHECKOUT = '{CHECKOUT}';
+  var buy = document.querySelector('[data-buy]');
+  if (CHECKOUT && CHECKOUT.indexOf('{') !== 0) { buy.href = CHECKOUT; }
+  else {
+    buy.textContent = 'Ouverture des ventes très bientôt';
+    buy.setAttribute('aria-disabled','true');
+    document.querySelector('[data-buy-note]').textContent = 'Les ventes ouvrent dans quelques jours.';
+  }
+
+  // Barre de navigation
+  var nav = document.getElementById('nav');
+  var onScroll = function(){ nav.classList.toggle('solid', window.scrollY > 20); };
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // Faisceau
+  var beam = document.getElementById('beam'), n = 64, html = '';
+  for (var i = 0; i < n; i++) {
+    var x = Math.abs(i - (n - 1) / 2) / (n / 2);
+    var h = Math.max(12, Math.round((1 - x * x) * 100 * (0.55 + 0.45 * Math.abs(Math.sin(i * 1.7)))));
+    html += '<i style="--h:' + h + '%;--d:' + (-(i * 0.13) % 3.2).toFixed(2) + 's"></i>';
+  }
+  beam.innerHTML = html;
+
+  // Défilé de téléphones (vidéos réelles de l'app)
+  var vids = [['marble','Bille musicale','1:06'],['geo','Quiz géo','1:03'],['rings','Anneaux','1:02'],['explain','Sujet libre','1:19']];
+  var track = document.getElementById('track'), items = '';
+  for (var k = 0; k < 2; k++) vids.concat(vids).forEach(function(v){
+    items += '<div class="phone"' + (k ? ' aria-hidden="true"' : '') + '><div class="scr"><span class="notch"></span>' +
+      '<video data-src="{A}/v/' + v[0] + '.mp4" poster="{A}/v/' + v[0] + '.jpg" muted loop playsinline preload="none"></video>' +
+      '<div class="tag"><span>' + v[1] + '</span><em>' + v[2] + '</em></div></div></div>';
+  });
+  track.innerHTML = items;
+
+  // Lecture des vidéos uniquement quand elles sont visibles
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      var v = e.target;
+      if (e.isIntersecting) {
+        if (!v.src) v.src = v.getAttribute('data-src');
+        if (!reduce) { var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+      } else if (!v.paused) v.pause();
+    });
+  }, {rootMargin:'120px'});
+  document.querySelectorAll('video[data-src]').forEach(function(v){ io.observe(v); });
+})();
+</script>
+</body>
+</html>
