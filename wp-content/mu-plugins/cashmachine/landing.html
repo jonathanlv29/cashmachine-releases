@@ -88,11 +88,13 @@ p{margin:0}
 .phone .notch{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:70px;height:20px;border-radius:12px;background:#000;z-index:2}
 
 /* bandeau de faits */
-.facts{position:relative;z-index:2;margin-top:-30px;background:linear-gradient(180deg,transparent,var(--nuit) 40%)}
-.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--filet);border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px var(--filet)}
-.fact{background:var(--carte);padding:26px 24px}
-.fact strong{display:block;font:800 30px/1 Mont,sans-serif;color:var(--glace);letter-spacing:-.04em}
-.fact span{display:block;margin-top:10px;font-size:13px;color:var(--discret);line-height:1.5}
+.facts{position:relative;z-index:2;margin-top:10px}
+.fgrid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:26px;background:linear-gradient(180deg,rgb(14 19 34/.78),rgb(8 11 20/.6));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--filet),0 40px 90px -40px rgb(10 80 255/.45)}
+.fgrid::after{content:"";position:absolute;top:0;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,#7faeff,transparent);opacity:.7}
+.fact{position:relative;padding:34px 30px 32px}
+.fact + .fact::before{content:"";position:absolute;left:0;top:26px;bottom:26px;width:1px;background:linear-gradient(180deg,transparent,var(--filet2),transparent)}
+.fact strong{display:inline-block;font:800 54px/1 Mont,sans-serif;letter-spacing:-.05em;background:linear-gradient(180deg,#fff 15%,#7faeff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .08em .06em 0}
+.fact span{display:block;margin-top:14px;font-size:13px;color:var(--discret);line-height:1.55;max-width:240px}
 
 section{padding:130px 0 0}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
@@ -283,7 +285,9 @@ footer{position:relative;border-top:1px solid var(--filet);padding:0;overflow:hi
   .foot{grid-template-columns:1fr 1fr}
   .nav ul{display:none}
   .nav .btn{margin-left:auto}
-  .facts .wrap{grid-template-columns:repeat(2,1fr)}
+  .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fact:nth-child(3)::before{display:none}
+  .fact:nth-child(n+3){border-top:1px solid var(--filet)}
   .pain,.steps{grid-template-columns:minmax(0,1fr)}
   .formats{grid-template-columns:repeat(2,1fr)}
   .feats{grid-template-columns:1fr 1fr}
@@ -291,6 +295,8 @@ footer{position:relative;border-top:1px solid var(--filet);padding:0;overflow:hi
 }
 @media (max-width:600px){
   .wrap{padding:0 20px}
+  .fact{padding:24px 18px}
+  .fact strong{font-size:40px}
   .hero{padding-top:120px}
   .logo{white-space:nowrap;font-size:17px}
   .nav .btn{padding:10px 12px;font-size:11px;letter-spacing:.04em}
@@ -354,12 +360,12 @@ footer{position:relative;border-top:1px solid var(--filet);padding:0;overflow:hi
 </section>
 
 <div class="facts">
-  <div class="wrap">
+  <div class="wrap"><div class="fgrid">
     <div class="fact"><strong>1:01</strong><span>Durée minimale de chaque vidéo, la longueur demandée pour la monétisation.</span></div>
     <div class="fact"><strong>4</strong><span>Formats prêts à l'emploi, de la bille musicale au sujet libre narré.</span></div>
-    <div class="fact"><strong>∞</strong><span>Comptes, chacun avec son thème, son style et ses horaires.</span></div>
+    <div class="fact"><strong style="font-size:1.3em;line-height:.77">∞</strong><span>Comptes, chacun avec son thème, son style et ses horaires.</span></div>
     <div class="fact"><strong>0</strong><span>Montage à faire. Tu regardes, tu valides, la machine publie.</span></div>
-  </div>
+  </div></div>
 </div>
 
 <section id="probleme">
