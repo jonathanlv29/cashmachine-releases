@@ -6,7 +6,8 @@
  */
 if (!defined('ABSPATH')) exit;
 
-// Lien de paiement Polar. Laisser vide tant que la boutique n'est pas prête.
+// Lien de paiement Polar. Laisser vide tant que Polar n'a pas validé le compte.
+// Lien prêt : https://buy.polar.sh/polar_cl_cBJwGB5KUduRVdypaPUoZcQGzXwKY6qKFPwfP2dTVKW
 if (!defined('CM_CHECKOUT_URL')) define('CM_CHECKOUT_URL', '');
 
 add_action('template_redirect', function () {
